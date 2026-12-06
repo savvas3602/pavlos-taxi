@@ -2,7 +2,7 @@
 import path from 'node:path';
 import {defineConfig, normalizePath} from 'vite';
 import injectHTML from 'vite-plugin-html-inject';
-import {PHONE_DISPLAY, WHATSAPP_URL, TEL_HREF, MAILTO_HREF, SITE_URL, OG_IMAGE} from './src/config.js';
+import {PHONE_DISPLAY, EMAIL, WHATSAPP_URL, TEL_HREF, MAILTO_HREF, SITE_URL, OG_IMAGE} from './src/config.js';
 import {imagetools} from 'vite-imagetools'
 
 // Adds tags worked out from each page to its <head>, at build time and in dev:
@@ -59,6 +59,7 @@ export default defineConfig({
     define: {
         // Config values that will substitute %VITE_*% placeholders
         'import.meta.env.VITE_PHONE_DISPLAY': JSON.stringify(PHONE_DISPLAY),
+        'import.meta.env.VITE_EMAIL': JSON.stringify(EMAIL),
         'import.meta.env.VITE_WHATSAPP_URL': JSON.stringify(WHATSAPP_URL),
         'import.meta.env.VITE_TEL_HREF': JSON.stringify(TEL_HREF),
         'import.meta.env.VITE_MAILTO_HREF': JSON.stringify(MAILTO_HREF),
