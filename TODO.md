@@ -39,7 +39,7 @@ Prioritized list of fixes/improvements identified during a code review of the si
 ## 🟢 Medium priority — accessibility
 
 - [ ] Verify color contrast of white/light text over the hero gradient — the lighter end (`#7dbef3`) may fail WCAG AA contrast against light text; check with a contrast checker and darken if needed.
-- [ ] Audit heading hierarchy across pages (e.g. tab panels in [services.html](services.html) use `<h2>` inside cards nested under a page `<h1>` — confirm no accidental level skips once the language modal or other content changes).
+- [x] Audit heading hierarchy across pages (e.g. tab panels in [services.html](services.html) use `<h2>` inside cards nested under a page `<h1>` — confirm no accidental level skips once the language modal or other content changes). — **Done (2026-12-06)**: every page had one `<h1>` and `<h2>` sections (the services tabs were fine), but levels below that were picked for font size, skipping from `<h2>` to `<h5>`/`<h6>` (cards, FAQ, fleet specs, footer). Changed 37 tags to the right level, keeping the old size with Bootstrap's matching class, e.g. `<h3 class="h5">`. Fleet vehicle names are now `<h2>`; the footer and language-modal headings are `<h2>`. Every page now goes h1 → h2 → h3 with no skips. Full-page screenshots at 390/1024/1440px (plus the open language modal) are pixel-identical before and after.
 
 ## 🔵 Low priority — tooling & housekeeping
 
