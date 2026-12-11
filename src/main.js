@@ -10,8 +10,10 @@ import './styles/booking-calculator.css';
 import './styles/index.css';
 import './styles/navbar.css';
 import './styles/whatsapp-bubble.css';
+import './styles/google-reviews.css';
 
 import { createBookingCalculator } from './components/BookingCalculator.js';
+import { initializeGoogleReviews } from './components/GoogleReviews.js';
 import { initializeScrollAnimations } from "./utils/scroll-animation.js";
 
 // Booking calculator is loaded with JS injection
@@ -19,6 +21,11 @@ document.addEventListener('DOMContentLoaded', () => {
     const bookingCalculatorMount = document.getElementById('booking-calculator');
     if (bookingCalculatorMount) {
         bookingCalculatorMount.replaceWith(createBookingCalculator());
+    }
+    // Google reviews load from Google once the visitor scrolls near them
+    const googleReviewsSection = document.getElementById('google-reviews');
+    if (googleReviewsSection) {
+        initializeGoogleReviews(googleReviewsSection);
     }
     initializeScrollAnimations();
 });

@@ -12,6 +12,13 @@ export const SITE_URL = 'https://savvas3602.github.io/pavlos-taxi/';
 // Link-preview picture (og:image). scripts/generate-og-image.mjs creates it
 export const OG_IMAGE = { file: 'assets/og-image.jpg', width: 1200, height: 630 };
 
+// The business's Google Maps listing (Google Business Profile)
+export const GOOGLE_MAPS_URL = 'https://maps.app.goo.gl/4LaXAffru68j5dis9';
+
+// The business's place ID, for loading its Google reviews
+// When empty reviews section isn't shown.
+export const GOOGLE_PLACE_ID = 'ChIJFSv4Lf-R1qwRfRoyecmYgPg';
+
 export const WHATSAPP_URL = `https://wa.me/${PHONE_NUMBER}`;
 export const TEL_HREF = `tel:+${PHONE_NUMBER}`;
 export const MAILTO_HREF = `mailto:${EMAIL}`;

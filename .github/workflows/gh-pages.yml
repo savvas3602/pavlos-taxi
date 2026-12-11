@@ -29,6 +29,10 @@ jobs:
 
       - name: Build Vite site
         run: npm run build
+        env:
+          # Browser key for the homepage's Google reviews (see README). It ends up
+          # in the public JS by design; the secret just keeps it out of git.
+          VITE_GOOGLE_PLACES_API_KEY: ${{ secrets.GOOGLE_PLACES_API_KEY }}
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3

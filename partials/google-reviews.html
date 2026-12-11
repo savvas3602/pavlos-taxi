@@ -1,0 +1,84 @@
+<!-- Google Reviews Section: hidden until src/components/GoogleReviews.js has loaded the
+     reviews from Google (once the visitor scrolls near it) and filled them in below.
+     Removed from the page if that fails. The data-review attributes mark where each
+     piece of Google's data goes.
+     Can go on any page (load this file there like the other partials), at most once
+     per page, between other h2 sections. Every page showing it shares the same daily
+     Google quota (see README.md). No load tag in this comment: the partials plugin
+     reads tags inside comments too, so this file would load itself forever. -->
+
+<div id="google-reviews" class="container-fluid scroll-animate">
+    <div class="container py-5" hidden data-review="content">
+        <div class="text-center mb-5">
+            <h2 class="display-6 fw-bold">What Our <span class="text-warning">Passengers Say</span></h2>
+            <!-- "★★★★★ 4.9 from 87 Google reviews" -->
+            <p class="lead text-body-secondary d-flex flex-wrap justify-content-center align-items-center column-gap-2 mb-0" data-review="summary">
+                <span class="d-inline-flex gap-1 text-warning" data-review="stars">
+                    <i class="bi bi-star" aria-hidden="true"></i><i class="bi bi-star" aria-hidden="true"></i><i class="bi bi-star" aria-hidden="true"></i><i class="bi bi-star" aria-hidden="true"></i><i class="bi bi-star" aria-hidden="true"></i>
+                    <span class="visually-hidden" data-review="stars-label"></span>
+                </span>
+                <!-- Screen readers get "Rated 4.9 out of 5" from the stars' hidden label already -->
+                <span class="fw-semibold text-body-emphasis" aria-hidden="true" data-review="rating"></span>
+                <span data-review="count"></span>
+            </p>
+        </div>
+
+        <!-- No autoplay: visitors move through the reviews themselves (arrows, dots, swipe or arrow keys) -->
+        <section id="pav-reviews-carousel" class="carousel slide pav-reviews-carousel" data-bs-interval="false" aria-roledescription="carousel" aria-label="Google reviews">
+            <div class="carousel-inner"></div>
+            <!-- Prev button, one dot per review, next button - in a row under the slides, rather
+                 than Bootstrap's default arrows on top of them, which would cover the review text
+                 on phones. The dots must stay inside the carousel in .carousel-indicators: that's
+                 where Bootstrap looks for them to mark the current one. -->
+            <div class="d-flex justify-content-center align-items-center gap-3 mt-4" data-review="nav">
+                <button type="button" class="btn btn-outline-secondary rounded-circle pav-reviews-nav-btn" data-bs-target="#pav-reviews-carousel" data-bs-slide="prev" aria-label="Previous review">
+                    <i class="bi bi-chevron-left" aria-hidden="true"></i>
+                </button>
+                <div class="carousel-indicators"></div>
+                <button type="button" class="btn btn-outline-secondary rounded-circle pav-reviews-nav-btn" data-bs-target="#pav-reviews-carousel" data-bs-slide="next" aria-label="Next review">
+                    <i class="bi bi-chevron-right" aria-hidden="true"></i>
+                </button>
+            </div>
+        </section>
+
+        <p class="small text-body-secondary text-center mt-4 mb-0">
+            Written reviews from Google Maps, most relevant first.
+            <a href="%VITE_GOOGLE_MAPS_URL%" class="link-light" target="_blank" rel="noopener">See all reviews on Google Maps</a>
+        </p>
+    </div>
+
+    <!-- One slide; GoogleReviews.js copies it for each review -->
+    <template id="google-review-template">
+        <div class="carousel-item">
+            <!-- Screen readers announce each review as "slide, 1 of 3" (aria-label set by GoogleReviews.js) -->
+            <figure class="card bg-body-tertiary h-100 mb-0 pav-review" aria-roledescription="slide" data-review="slide">
+                <div class="card-body d-flex flex-column align-items-center text-center gap-3 p-4 p-md-5">
+                    <span class="d-inline-flex gap-1 text-warning" data-review="stars">
+                        <i class="bi bi-star" aria-hidden="true"></i><i class="bi bi-star" aria-hidden="true"></i><i class="bi bi-star" aria-hidden="true"></i><i class="bi bi-star" aria-hidden="true"></i><i class="bi bi-star" aria-hidden="true"></i>
+                        <span class="visually-hidden" data-review="stars-label"></span>
+                    </span>
+                    <blockquote class="pav-review-quote fs-5 flex-grow-1 d-flex align-items-center mb-0">
+                        <p class="mb-0" data-review="text"></p>
+                    </blockquote>
+                    <!-- Photo, name, "2 months ago", "Translated by Google" when it applies, and a
+                         link to the review, where long reviews cut short on the card can be read in full -->
+                    <figcaption class="d-flex align-items-center gap-3 text-start">
+                        <!-- alt is empty because the name is right next to it; no-referrer because
+                             Google's photo server can refuse requests that name another site -->
+                        <img class="rounded-circle flex-shrink-0" alt="" width="40" height="40" referrerpolicy="no-referrer" data-review="photo">
+                        <div class="small">
+                            <!-- The name, linked to their Google Maps profile if there's a link; "Google user" if Google gives no name -->
+                            <a class="fw-semibold link-light link-underline-opacity-0 link-underline-opacity-75-hover" target="_blank" rel="noopener ugc" data-review="author-link">Google user</a>
+                            <span class="fw-semibold" data-review="author-name">Google user</span>
+                            <div class="text-body-secondary pav-review-meta">
+                                <span data-review="time"></span>
+                                <span data-review="translated">Translated by Google</span>
+                                <a class="link-secondary" target="_blank" rel="noopener" data-review="link">View on Google Maps</a>
+                            </div>
+                        </div>
+                    </figcaption>
+                </div>
+            </figure>
+        </div>
+    </template>
+</div>

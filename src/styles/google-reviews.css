@@ -1,0 +1,97 @@
+/*
+ * google-reviews.css - the Google reviews section: markup in
+ * partials/google-reviews.html, filled in by src/components/GoogleReviews.js.
+ */
+
+/* One review per slide, at a comfortable reading width. */
+.pav-review {
+    max-width: 48rem;
+    margin-inline: auto;
+}
+
+/*
+ * Every slide as tall as the tallest one, so the page below doesn't jump
+ * when the slide changes (Bootstrap's carousel is only as tall as the
+ * current slide). All slides stay laid out, on top of each other in a flex
+ * row that stretches them to one height; the ones not on screen are only
+ * hidden, so they can't be focused or read out by screen readers.
+ */
+.pav-reviews-carousel .carousel-inner {
+    display: flex;
+}
+
+.pav-reviews-carousel .carousel-item {
+    display: block;
+    visibility: hidden;
+}
+
+.pav-reviews-carousel .carousel-item.active,
+.pav-reviews-carousel .carousel-item-next,
+.pav-reviews-carousel .carousel-item-prev {
+    visibility: visible;
+}
+
+/*
+ * Bootstrap first puts the incoming slide off to the side, then slides it
+ * in. It expects that slide to come from display: none and land there
+ * instantly; ours is already laid out, so without this it would animate
+ * out to the side and get cut off straight away, and just appear in place.
+ */
+.pav-reviews-carousel .carousel-item-next:not(.carousel-item-start),
+.pav-reviews-carousel .carousel-item-prev:not(.carousel-item-end) {
+    transition: none;
+}
+
+/*
+ * Long reviews are cut off after a few lines with "…", so one long review
+ * doesn't make every slide tall. The "View on Google Maps" link under each
+ * review shows it in full.
+ */
+.pav-review-quote {
+    line-height: 1.5;
+}
+
+.pav-review-quote p {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 6;
+    line-clamp: 6;
+    overflow: hidden;
+}
+
+/*
+ * The dots sit in the row under the slides, between the arrow buttons,
+ * not on top of the slide as Bootstrap places them. Bootstrap's dark mode
+ * colours them black, so on this dark page they're grey, with the current
+ * one in the site's yellow.
+ */
+.pav-reviews-carousel .carousel-indicators {
+    position: static;
+    margin: 0;
+}
+
+.pav-reviews-carousel .carousel-indicators [data-bs-target] {
+    background-color: var(--bs-secondary-color);
+}
+
+.pav-reviews-carousel .carousel-indicators .active {
+    background-color: var(--bs-warning);
+}
+
+.pav-reviews-nav-btn {
+    width: 2.5rem;
+    height: 2.5rem;
+    padding: 0;
+}
+
+/*
+ * "2 months ago · Translated by Google · View on Google Maps": a dot between
+ * whichever of these the review has (GoogleReviews.js removes the others).
+ * inline-block, so the dot in front of the link isn't underlined with it.
+ */
+.pav-review-meta > * + *::before {
+    content: "·";
+    display: inline-block;
+    margin-inline-end: 0.3em;
+    color: var(--bs-secondary-color);
+}
