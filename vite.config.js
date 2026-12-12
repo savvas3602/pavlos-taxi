@@ -3,7 +3,6 @@ import path from 'node:path';
 import {defineConfig, normalizePath} from 'vite';
 import injectHTML from 'vite-plugin-html-inject';
 import {PHONE_DISPLAY, EMAIL, WHATSAPP_URL, TEL_HREF, MAILTO_HREF, GOOGLE_MAPS_URL, SITE_URL, OG_IMAGE} from './src/config.js';
-import {imagetools} from 'vite-imagetools'
 
 // Adds tags worked out from each page to its <head>, at build time and in dev:
 // - the canonical link: the page's one official address for search engines
@@ -55,7 +54,7 @@ function pageMetaTags() {
 
 export default defineConfig({
     base: '/pavlos-taxi/',
-    plugins: [injectHTML(), imagetools(), pageMetaTags()],
+    plugins: [injectHTML(), pageMetaTags()],
     define: {
         // Config values that will substitute %VITE_*% placeholders
         'import.meta.env.VITE_PHONE_DISPLAY': JSON.stringify(PHONE_DISPLAY),

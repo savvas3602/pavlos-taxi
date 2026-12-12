@@ -62,34 +62,24 @@
 
             <div class="col-lg-6 order-first order-lg-last bg-dark position-relative pav-hero-media">
                 <picture>
+                    <!-- sizes = rendered width: column minus the img's padding (see hero.css) -->
                     <source
                         type="image/avif"
                         srcset="/src/assets/hero/profile-640.avif 640w,
                                 /src/assets/hero/profile-828.avif 828w,
                                 /src/assets/hero/profile-1080.avif 1080w,
                                 /src/assets/hero/profile-1440.avif 1440w,
-                                /src/assets/hero/profile-1920.avif 1920w,
-                                /src/assets/hero/profile-2560.avif 2560w"
-                        sizes="(min-width: 992px) 50vw, 100vw">
-                    <source
-                        type="image/webp"
+                                /src/assets/hero/profile-1920.avif 1920w"
+                        sizes="(min-width: 2240px) calc(50vw - 14rem), (min-width: 992px) 40vw, 55vw">
+                    <img
+                        src="/src/assets/hero/profile-1080.webp"
                         srcset="/src/assets/hero/profile-640.webp 640w,
                                 /src/assets/hero/profile-828.webp 828w,
                                 /src/assets/hero/profile-1080.webp 1080w,
                                 /src/assets/hero/profile-1440.webp 1440w,
-                                /src/assets/hero/profile-1920.webp 1920w,
-                                /src/assets/hero/profile-2560.webp 2560w"
-                        sizes="(min-width: 992px) 50vw, 100vw">
-                    <img
-                        src="/src/assets/hero/profile-1080.jpg"
-                        srcset="/src/assets/hero/profile-640.jpg 640w,
-                                /src/assets/hero/profile-828.jpg 828w,
-                                /src/assets/hero/profile-1080.jpg 1080w,
-                                /src/assets/hero/profile-1440.jpg 1440w,
-                                /src/assets/hero/profile-1920.jpg 1920w,
-                                /src/assets/hero/profile-2560.jpg 2560w"
-                        sizes="(min-width: 992px) 50vw, 100vw"
-                        width="4501" height="4500"
+                                /src/assets/hero/profile-1920.webp 1920w"
+                        sizes="(min-width: 2240px) calc(50vw - 14rem), (min-width: 992px) 40vw, 55vw"
+                        width="3310" height="3311"
                         alt="A yellow Mercedes taxi with Larnaca's airport tower, a plane and palm trees"
                         loading="eager" fetchpriority="high"
                         class="position-absolute top-0 start-0 w-100 h-100"
