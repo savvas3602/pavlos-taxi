@@ -37,6 +37,7 @@ export function homepageStructuredData() {
                     '@type': 'PostalAddress',
                     streetAddress: BUSINESS_ADDRESS.place,
                     addressLocality: BUSINESS_ADDRESS.town,
+                    postalCode: BUSINESS_ADDRESS.postalCode,
                     addressCountry: BUSINESS_ADDRESS.countryCode,
                 },
                 areaServed: [{ '@type': 'Country', name: 'Cyprus' }, ...SERVICE_AREAS],

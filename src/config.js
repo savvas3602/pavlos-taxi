@@ -23,7 +23,7 @@ export const FACEBOOK_URL = 'https://www.facebook.com/profile.php?id=61572870895
 export const INSTAGRAM_URL = 'https://www.instagram.com/pauls_airport_taxi/';
 
 // Business details for JSON-LD - Needs to align with Google business profile   
-export const BUSINESS_ADDRESS = { place: 'Larnaca International Airport', town: 'Larnaca', countryCode: 'CY' };
+export const BUSINESS_ADDRESS = { place: 'Larnaca International Airport', town: 'Larnaca', postalCode: '6650', countryCode: 'CY' };
 export const SERVICE_AREAS = ['Larnaca', 'Limassol', 'Nicosia', 'Paphos', 'Famagusta'];
 
 export const WHATSAPP_URL = `https://wa.me/${PHONE_NUMBER}`;
