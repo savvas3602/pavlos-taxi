@@ -4,6 +4,7 @@ import {defineConfig, normalizePath} from 'vite';
 import injectHTML from 'vite-plugin-html-inject';
 import {PHONE_DISPLAY, EMAIL, WHATSAPP_URL, TEL_HREF, MAILTO_HREF, GOOGLE_MAPS_URL, SITE_URL, OG_IMAGE} from './src/config.js';
 import {homepageStructuredData, structuredDataScriptTag} from './src/structured-data.js';
+import {priceTableHtml} from './src/price-table.js';
 
 // Adds tags worked out from each page to its <head>, at build time and in dev:
 // - the canonical link: the page's one official address for search engines
@@ -59,9 +60,28 @@ function pageMetaTags() {
     };
 }
 
+// Replaces the PRICE_TABLE comment in `page` with the price list built from
+// config.js, so the prices are in the page's HTML. Fails the build if the
+// comment is missing, rather than shipping the page without prices.
+const PRICE_TABLE_MARKER = /<!-- PRICE_TABLE[^>]*-->/;
+function priceTable({page}) {
+    return {
+        name: 'price-table',
+        transformIndexHtml(html, ctx) {
+            if (path.basename(ctx.filename) !== page) {
+                return html;
+            }
+            if (!PRICE_TABLE_MARKER.test(html)) {
+                throw new Error(`[price-table] ${ctx.filename} needs a <!-- PRICE_TABLE --> comment where the price list goes`);
+            }
+            return html.replace(PRICE_TABLE_MARKER, () => priceTableHtml());
+        },
+    };
+}
+
 export default defineConfig({
     base: '/pavlos-taxi/',
-    plugins: [injectHTML(), pageMetaTags()],
+    plugins: [injectHTML(), pageMetaTags(), priceTable({page: 'airport-transfers.html'})],
     define: {
         // Config values that will substitute %VITE_*% placeholders
         'import.meta.env.VITE_PHONE_DISPLAY': JSON.stringify(PHONE_DISPLAY),

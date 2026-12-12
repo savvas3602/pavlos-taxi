@@ -1,7 +1,18 @@
 // booking-calculator.js - pure vehicle-selection/pricing logic for the
 // book-now quote form. No DOM access here on purpose, so the rules can be
 // reasoned about (and tested) independently of the UI that renders them.
-import { VEHICLES, PRICING, ADD_ONS, ROUND_TRIP_DISCOUNT, EVENING_START, EVENING_END } from '../config.js';
+import { VEHICLES, PRICING, ADD_ONS, ROUND_TRIP_DISCOUNT, EVENING_START, EVENING_END, CURRENCY_SYMBOL } from '../config.js';
+
+export const ROUND_TRIP_DISCOUNT_PERCENT = Math.round(ROUND_TRIP_DISCOUNT * 100);
+
+// Every price shown - the calculator, its WhatsApp message and the price
+// list - goes through here. Amounts are already rounded to whole cents
+// (roundToCents()); this only fixes how they print: whole euros stay "€20",
+// anything with cents always gets two decimals ("€5.50", not "€5.5").
+export function formatPrice(amount) {
+    const value = Number.isInteger(amount) ? String(amount) : amount.toFixed(2);
+    return `${CURRENCY_SYMBOL}${value}`;
+}
 
 export const MAX_PASSENGERS = Math.max(...VEHICLES.map((v) => v.capacity));
 

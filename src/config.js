@@ -37,6 +37,7 @@ export const CURRENCY_SYMBOL = '€';
 // destination is a per-booking choice (see the swap button / DIRECTION_*
 // constants in BookingCalculator.js), not fixed per location.
 export const AIRPORT_LABEL = 'Larnaca Airport';
+export const AIRPORT_CODE = 'LCA'; // IATA code, which travellers also search by
 
 export const LOCATIONS = [
     { id: 'lca-city', description: 'Larnaca City' },
@@ -44,17 +45,18 @@ export const LOCATIONS = [
     { id: 'ayia-napa', description: 'Ayia Napa' },
     { id: 'protaras', description: 'Protaras' },
     { id: 'limassol-city', description: 'Limassol City' },
-    { id: 'limassol-tourist-area', description: 'Limassol Tourist area' },
+    { id: 'limassol-tourist-area', description: 'Limassol Tourist Area' },
     { id: 'paphos-city', description: 'Paphos City' },
     { id: 'paphos-airport', description: 'Paphos Airport' },
 ];
 
-// Vehicle capacity/pricing tiers used by the book-now quote calculator.
+// Vehicle capacity/pricing tiers used by the book-now quote calculator and
+// the price list. `vehicle` is the full name ("Mercedes E-Class").
 export const VEHICLES = [
-    { id: '4-seater', vehicle: 'Mercedes E-Class', capacity: 4 },
-    { id: '6-seater', vehicle: 'Mercedes V-Class', capacity: 6 },
-    { id: '8-seater', vehicle: 'Mercedes Vito', capacity: 8 },
-];
+    { id: '4-seater', make: 'Mercedes', model: 'E-Class', capacity: 4 },
+    { id: '6-seater', make: 'Mercedes', model: 'V-Class', capacity: 6 },
+    { id: '8-seater', make: 'Mercedes', model: 'Vito', capacity: 8 },
+].map((v) => ({ ...v, vehicle: `${v.make} ${v.model}` }));
 
 // A trip whose pick-up time falls in this window (local time, "HH:mm";
 // start inclusive, end exclusive - it wraps past midnight) pays the

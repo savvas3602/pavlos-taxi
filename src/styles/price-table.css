@@ -1,0 +1,34 @@
+/* Price list on airport-transfers.html, built by src/price-table.js */
+
+/* Let the card's background show through instead of Bootstrap's opaque table cells */
+.pav-price-table {
+    --bs-table-bg: transparent;
+}
+/* A yellow line between the column headings and the prices (the table is
+   otherwise borderless: the stripes separate the rows) */
+.pav-price-table > thead > tr > th {
+    border-bottom: 2px solid rgba(var(--bs-warning-rgb), 0.5);
+}
+/* Vehicle names and prices stay on one line; destination names wrap instead */
+.pav-price-table thead th:not(:first-child),
+.pav-price-table td {
+    white-space: nowrap;
+}
+/* Phones: smaller text and tighter cells so all four columns fit without
+   sideways scrolling, down to 360px-wide screens */
+@media (max-width: 575.98px) {
+    .pav-price-table {
+        font-size: 0.875rem;
+    }
+    .pav-price-table > :not(caption) > * > * {
+        padding: 0.5rem 0.25rem;
+    }
+}
+
+/* Icon badge of the notes under the table (surcharge, round trips, extras):
+   a smaller version of the site's .pav-service-icon */
+.pav-price-note-icon {
+    flex-shrink: 0;
+    width: 2.5rem;
+    height: 2.5rem;
+}

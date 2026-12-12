@@ -14,9 +14,11 @@
 // result to us as a prefilled WhatsApp message - same backend-free,
 // WhatsApp-to-human booking model the rest of the site already uses.
 import {
-    LOCATIONS, ADD_ONS, CURRENCY_SYMBOL, WHATSAPP_URL, AIRPORT_LABEL, ROUND_TRIP_DISCOUNT, EVENING_START, EVENING_END,
+    LOCATIONS, ADD_ONS, WHATSAPP_URL, AIRPORT_LABEL, EVENING_START, EVENING_END,
 } from '../config.js';
-import { calculateQuote, combineRoundTripQuote, MAX_PASSENGERS } from '../utils/booking-calculator.js';
+import {
+    calculateQuote, combineRoundTripQuote, formatPrice, MAX_PASSENGERS, ROUND_TRIP_DISCOUNT_PERCENT,
+} from '../utils/booking-calculator.js';
 
 const LUGGAGE_SIZES = [
     { id: 's', label: 'Small' },
@@ -25,17 +27,7 @@ const LUGGAGE_SIZES = [
 ];
 const MAX_LUGGAGE_PER_SIZE = 3;
 const MAX_FLIGHT_NUMBER_LENGTH = 10;
-const ROUND_TRIP_DISCOUNT_PERCENT = Math.round(ROUND_TRIP_DISCOUNT * 100);
 const EVENING_SURCHARGE_LABEL = `Evening surcharge (${EVENING_START}–${EVENING_END})`;
-
-// Every price shown - on the page and in the WhatsApp message - goes through
-// here. Amounts are already rounded to whole cents (roundToCents() in
-// booking-calculator.js); this only fixes how they print: whole euros stay
-// "€20", anything with cents always gets two decimals ("€5.50", not "€5.5").
-function formatPrice(amount) {
-    const value = Number.isInteger(amount) ? String(amount) : amount.toFixed(2);
-    return `${CURRENCY_SYMBOL}${value}`;
-}
 
 // Every route is Larnaca Airport <-> a location (see LOCATIONS in
 // config.js) - the customer picks which end the airport is via the
@@ -459,6 +451,9 @@ export function createBookingCalculator() {
                                     Book Now
                                 </a>
                             </div>
+                            <p class="text-center small mt-3 mb-0">
+                                <a href="airport-transfers.html#prices" class="link-warning">See all prices</a>
+                            </p>
                         </div>
                     </div>
                 </div>

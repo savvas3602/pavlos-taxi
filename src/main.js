@@ -4,6 +4,7 @@ import 'bootstrap/dist/js/bootstrap.bundle.min.js';
 
 import './styles/theme.css';
 import './styles/custom-cards.css';
+import './styles/price-table.css';
 import './styles/scroll-animation.css';
 import './styles/hero.css';
 import './styles/booking-calculator.css';
