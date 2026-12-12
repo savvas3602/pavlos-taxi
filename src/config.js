@@ -19,6 +19,13 @@ export const GOOGLE_MAPS_URL = 'https://maps.app.goo.gl/4LaXAffru68j5dis9';
 // When empty reviews section isn't shown.
 export const GOOGLE_PLACE_ID = 'ChIJFSv4Lf-R1qwRfRoyecmYgPg';
 
+export const FACEBOOK_URL = 'https://www.facebook.com/profile.php?id=61572870895754';
+export const INSTAGRAM_URL = 'https://www.instagram.com/pauls_airport_taxi/';
+
+// Business details for JSON-LD - Needs to align with Google business profile   
+export const BUSINESS_ADDRESS = { place: 'Larnaca International Airport', town: 'Larnaca', countryCode: 'CY' };
+export const SERVICE_AREAS = ['Larnaca', 'Limassol', 'Nicosia', 'Paphos', 'Famagusta'];
+
 export const WHATSAPP_URL = `https://wa.me/${PHONE_NUMBER}`;
 export const TEL_HREF = `tel:+${PHONE_NUMBER}`;
 export const MAILTO_HREF = `mailto:${EMAIL}`;

@@ -3,6 +3,7 @@ import path from 'node:path';
 import {defineConfig, normalizePath} from 'vite';
 import injectHTML from 'vite-plugin-html-inject';
 import {PHONE_DISPLAY, EMAIL, WHATSAPP_URL, TEL_HREF, MAILTO_HREF, GOOGLE_MAPS_URL, SITE_URL, OG_IMAGE} from './src/config.js';
+import {homepageStructuredData, structuredDataScriptTag} from './src/structured-data.js';
 
 // Adds tags worked out from each page to its <head>, at build time and in dev:
 // - the canonical link: the page's one official address for search engines
@@ -12,7 +13,9 @@ import {PHONE_DISPLAY, EMAIL, WHATSAPP_URL, TEL_HREF, MAILTO_HREF, GOOGLE_MAPS_U
 //   <title> and <meta name="description">, which stay plain HTML in each
 //   source page: written once, and SonarQube/linters see a normal page.
 //   X/Twitter falls back to the og:* tags; twitter:card only picks its
-//   large-image layout.
+//   large-image layout;
+// - on the homepage only, the business's structured data (JSON-LD) for
+//   search engines: see src/structured-data.js.
 // The page's address comes from its file path. The preview picture is made
 // by scripts/generate-og-image.mjs.
 function pageMetaTags() {
@@ -47,6 +50,10 @@ function pageMetaTags() {
                 ...ogTags,
                 '<meta name="twitter:card" content="summary_large_image"/>',
             ];
+            // JSON-LD for Business
+            if (pagePath === '') {
+                tags.push(structuredDataScriptTag(homepageStructuredData()));
+            }
             return html.replace('</head>', `    ${tags.join('\n    ')}\n</head>`);
         },
     };
