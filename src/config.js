@@ -92,8 +92,8 @@ export const PRICING = {
         'limassol-city': { fare: 100, eveningSurcharge: 10 },
         'limassol-tourist-area': { fare: 90, eveningSurcharge: 10 },
         'city-of-dreams': { fare: 120, eveningSurcharge: 10 },
-        'paphos-city': { fare: 170, eveningSurcharge: 10 },
-        'paphos-airport': { fare: 200, eveningSurcharge: 10 },
+        'paphos-city': { fare: 200, eveningSurcharge: 10 },
+        'paphos-airport': { fare: 170, eveningSurcharge: 10 },
     },
     '8-seater': {
         'lca-city': { fare: 40, eveningSurcharge: 10 },
@@ -104,8 +104,8 @@ export const PRICING = {
         'limassol-city': { fare: 110, eveningSurcharge: 10 },
         'limassol-tourist-area': { fare: 100, eveningSurcharge: 10 },
         'city-of-dreams': { fare: 130, eveningSurcharge: 10 },
-        'paphos-city': { fare: 180, eveningSurcharge: 10 },
-        'paphos-airport': { fare: 220, eveningSurcharge: 10 },
+        'paphos-city': { fare: 220, eveningSurcharge: 10 },
+        'paphos-airport': { fare: 180, eveningSurcharge: 10 },
     },
 };
 
