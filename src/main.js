@@ -17,11 +17,13 @@ import { createBookingCalculator } from './components/BookingCalculator.js';
 import { initializeGoogleReviews } from './components/GoogleReviews.js';
 import { initializeScrollAnimations } from "./utils/scroll-animation.js";
 
-// Booking calculator is loaded with JS injection
+// Booking calculator is loaded with JS injection. A route page's mount
+// sets the starting route: data-location="ayia-napa" data-direction="from-airport"
 document.addEventListener('DOMContentLoaded', () => {
     const bookingCalculatorMount = document.getElementById('booking-calculator');
     if (bookingCalculatorMount) {
-        bookingCalculatorMount.replaceWith(createBookingCalculator());
+        const { location, direction } = bookingCalculatorMount.dataset;
+        bookingCalculatorMount.replaceWith(createBookingCalculator({ locationId: location, direction }));
     }
     // Google reviews load from Google once the visitor scrolls near them
     const googleReviewsSection = document.getElementById('google-reviews');

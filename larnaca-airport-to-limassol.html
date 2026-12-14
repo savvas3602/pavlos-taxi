@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en" data-bs-theme="dark">
+<head>
+    <load src="partials/head-meta.html" />
+    <!-- Route page: the double-brace placeholders and the ROUTE_PRICES comment are filled in from src/config.js at build time,
+         see routePages() in vite.config.js. Title and description also feed the link-preview tags. -->
+    <title>Larnaca Airport to Limassol Taxi from {{fromPrice}} | Paul's Airport Taxi</title>
+    <meta name="description" content="Fixed-price taxi from Larnaca Airport (LCA) to Limassol from {{fromPrice}}, about {{driveTime}}. City centre and seafront hotels, Mercedes vehicles, 24/7. Book on WhatsApp."/>
+</head>
+<body>
+<load src="partials/body-top.html" />
+
+<!-- Page subject section -->
+<div class="bg-dark d-flex align-items-center pav-page-header">
+    <div class="container py-5">
+        <h1 class="display-4 fw-bold mb-4">Larnaca Airport to <span class="text-warning">Limassol</span> Taxi</h1>
+        <p class="lead fs-4 text-body-secondary mb-4">
+            A fixed price from {{fromPrice}} per vehicle and about {{driveTime}} on the road.
+            Your driver meets you at arrivals and takes you straight to your hotel or apartment in Limassol.
+        </p>
+        <ul class="list-unstyled d-flex flex-wrap column-gap-4 row-gap-2 mb-4">
+            <li class="d-flex align-items-center"><i class="bi bi-clock-fill text-warning me-2" aria-hidden="true"></i>{{driveTime}}</li>
+            <li class="d-flex align-items-center"><i class="bi bi-airplane-fill text-warning me-2" aria-hidden="true"></i>Flight monitoring</li>
+            <li class="d-flex align-items-center"><i class="bi bi-car-front-fill text-warning me-2" aria-hidden="true"></i>Mercedes fleet</li>
+        </ul>
+        <div class="d-flex flex-wrap gap-3">
+            <a href="#booking-calculator" class="btn btn-warning btn-lg fw-bold px-4">Get an instant quote</a>
+            <a href="%VITE_WHATSAPP_URL%" target="_blank" rel="noopener" class="btn btn-outline-light btn-lg px-4">
+                <i class="bi bi-whatsapp me-2" aria-hidden="true"></i>Book on WhatsApp
+            </a>
+        </div>
+    </div>
+</div>
+<!-- End Page subject section -->
+
+<!-- Prices section -->
+<div id="prices" class="container-fluid py-5 scroll-animate">
+    <div class="row justify-content-center">
+        <div class="col-12 col-md-10 col-lg-8">
+            <div class="card shadow-lg bg-body-tertiary text-center p-2 p-sm-4">
+                <div class="card-body">
+                    <h2 class="fw-bold mb-3">Limassol Taxi <span class="text-warning">Prices</span></h2>
+                    <p class="fs-5 text-body-secondary mb-4">One price for the whole vehicle, whichever size your group needs.</p>
+                    <!-- ROUTE_PRICES: replaced at build time by this route's prices -->
+                    <a href="airport-transfers.html#prices" class="link-warning">Prices for all destinations</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- End Prices section -->
+
+<!-- Booking calculator, starting on this route: see src/main.js -->
+<div id="booking-calculator" data-location="{{mainLocationId}}" data-direction="from-airport"></div>
+
+<!-- The Journey section -->
+<div class="container-fluid py-5 scroll-animate">
+    <div class="container">
+        <div class="row">
+            <div class="col-12 col-lg-8">
+                <h2 class="fw-bold mb-3">The Journey to <span class="text-warning">Limassol</span></h2>
+                <p class="fs-5 text-body-secondary">
+                    Limassol is on the south coast, about {{driveTime}} from Larnaca Airport by motorway.
+                    We drive to the city centre and to the tourist area along the seafront, including the
+                    Four Seasons, Amara and Amathus Beach hotels. The prices for both are in the table above.
+                </p>
+                <p class="fs-5 text-body-secondary">
+                    Staying at City of Dreams Mediterranean? It has its own fixed prices:
+                    see <a href="larnaca-airport-to-city-of-dreams.html" class="link-warning">Larnaca Airport to City of Dreams</a>.
+                </p>
+                <p class="fs-5 text-body-secondary mb-0">
+                    Flying home? We collect you from your hotel or apartment and get you to the airport in good time.
+                    Book both ways together and you save {{roundTripDiscount}} on the combined fare.
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- End The Journey section -->
+
+<!-- Places section -->
+<div class="container-fluid py-5 scroll-animate">
+    <div class="container">
+        <h2 class="fw-bold mb-3">Places Around <span class="text-warning">Limassol</span></h2>
+        <p class="fs-5 text-body-secondary mb-4">
+            Staying in Limassol? We also drive to the sights nearby. Message us on WhatsApp for a price.
+        </p>
+        <ul class="list-unstyled row g-4 mb-0">
+            <li class="col-12 col-md-6 col-lg-4 d-flex align-items-start gap-3">
+                <i class="bi bi-geo-alt-fill text-warning fs-4" aria-hidden="true"></i>
+                <div>
+                    <h3 class="h6 fw-bold mb-1">Limassol Marina</h3>
+                    <p class="small text-body-secondary mb-0">The seafront marina, with restaurants, cafés and shops next to the old town.</p>
+                </div>
+            </li>
+            <li class="col-12 col-md-6 col-lg-4 d-flex align-items-start gap-3">
+                <i class="bi bi-geo-alt-fill text-warning fs-4" aria-hidden="true"></i>
+                <div>
+                    <h3 class="h6 fw-bold mb-1">Limassol Castle</h3>
+                    <p class="small text-body-secondary mb-0">The medieval castle in the old town, home to the Cyprus Medieval Museum.</p>
+                </div>
+            </li>
+            <li class="col-12 col-md-6 col-lg-4 d-flex align-items-start gap-3">
+                <i class="bi bi-geo-alt-fill text-warning fs-4" aria-hidden="true"></i>
+                <div>
+                    <h3 class="h6 fw-bold mb-1">Kolossi Castle</h3>
+                    <p class="small text-body-secondary mb-0">A medieval castle in the countryside just west of Limassol.</p>
+                </div>
+            </li>
+            <li class="col-12 col-md-6 col-lg-4 d-flex align-items-start gap-3">
+                <i class="bi bi-geo-alt-fill text-warning fs-4" aria-hidden="true"></i>
+                <div>
+                    <h3 class="h6 fw-bold mb-1">Ancient Amathus</h3>
+                    <p class="small text-body-secondary mb-0">The ruins of one of Cyprus's ancient city-kingdoms, by the sea east of Limassol.</p>
+                </div>
+            </li>
+            <li class="col-12 col-md-6 col-lg-4 d-flex align-items-start gap-3">
+                <i class="bi bi-geo-alt-fill text-warning fs-4" aria-hidden="true"></i>
+                <div>
+                    <h3 class="h6 fw-bold mb-1">White Rocks</h3>
+                    <p class="small text-body-secondary mb-0">White chalk cliffs and quiet coves at Governor's Beach, by Pentakomo village east of Limassol.</p>
+                </div>
+            </li>
+            <li class="col-12 col-md-6 col-lg-4 d-flex align-items-start gap-3">
+                <i class="bi bi-geo-alt-fill text-warning fs-4" aria-hidden="true"></i>
+                <div>
+                    <h3 class="h6 fw-bold mb-1">City of Dreams Mediterranean</h3>
+                    <p class="small text-body-secondary mb-0">The casino resort in Limassol, for a night out during your stay.</p>
+                </div>
+            </li>
+        </ul>
+    </div>
+</div>
+<!-- End Places section -->
+
+<load src="partials/route-included.html" />
+
+<!-- FAQ section -->
+<div class="container-fluid py-5 scroll-animate">
+    <div class="container">
+        <h2 class="fw-bold mb-4">Limassol Taxi <span class="text-warning">Questions</span></h2>
+        <div class="row g-4">
+            <div class="col-md-6">
+                <div class="card h-100 bg-body-tertiary">
+                    <div class="card-body">
+                        <h3 class="h5 card-title fw-bold">How long is the taxi from Larnaca Airport to Limassol?</h3>
+                        <p class="card-text text-body-secondary">About {{driveTime}} by motorway, depending on whether you're going to the city centre or a hotel along the seafront.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="card h-100 bg-body-tertiary">
+                    <div class="card-body">
+                        <h3 class="h5 card-title fw-bold">How much is a taxi from Larnaca Airport to Limassol?</h3>
+                        <p class="card-text text-body-secondary">From {{fromPrice}} to Limassol city centre, for the whole vehicle rather than per person. The price depends on the size of vehicle your group needs, and the seafront hotels have their own prices: see the table above. Evening pick-ups ({{eveningHours}}) add {{eveningSurcharge}}.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="card h-100 bg-body-tertiary">
+                    <div class="card-body">
+                        <h3 class="h5 card-title fw-bold">Do you drive to City of Dreams?</h3>
+                        <p class="card-text text-body-secondary">Yes, at its own fixed prices. See <a href="larnaca-airport-to-city-of-dreams.html" class="link-warning">Larnaca Airport to City of Dreams</a>.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="card h-100 bg-body-tertiary">
+                    <div class="card-body">
+                        <h3 class="h5 card-title fw-bold">Can I book the trip back to the airport too?</h3>
+                        <p class="card-text text-body-secondary">Yes. Tick "Book a round trip" in the quote form above and you save {{roundTripDiscount}} on the combined fare. The price is the same in both directions.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- End FAQ section -->
+
+<load src="partials/body-bottom.html" />
+</body>
+</html>

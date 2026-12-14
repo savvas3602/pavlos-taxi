@@ -32,3 +32,15 @@
     width: 2.5rem;
     height: 2.5rem;
 }
+
+/* Destination names that link to their route page (see destinationHtml() in
+   src/price-table.js): same colour as the other names, no underline; the
+   name turns brand yellow on hover/keyboard focus */
+.pav-route-link {
+    color: var(--bs-emphasis-color);
+    text-decoration: none;
+}
+.pav-route-link:hover,
+.pav-route-link:focus-visible {
+    color: var(--bs-warning);
+}

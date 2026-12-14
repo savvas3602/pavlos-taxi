@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en" data-bs-theme="dark">
+<head>
+    <load src="partials/head-meta.html" />
+    <!-- Route page: the double-brace placeholders and the ROUTE_PRICES comment are filled in from src/config.js at build time,
+         see routePages() in vite.config.js. Title and description also feed the link-preview tags. -->
+    <title>Larnaca Airport to Nicosia Taxi from {{fromPrice}} | Paul's Airport Taxi</title>
+    <meta name="description" content="Fixed-price taxi from Larnaca Airport (LCA) to Nicosia from {{fromPrice}}, about {{driveTime}}. Mercedes vehicles for business and leisure travel, 24/7. Book on WhatsApp."/>
+</head>
+<body>
+<load src="partials/body-top.html" />
+
+<!-- Page subject section -->
+<div class="bg-dark d-flex align-items-center pav-page-header">
+    <div class="container py-5">
+        <h1 class="display-4 fw-bold mb-4">Larnaca Airport to <span class="text-warning">Nicosia</span> Taxi</h1>
+        <p class="lead fs-4 text-body-secondary mb-4">
+            A fixed price from {{fromPrice}} per vehicle and about {{driveTime}} on the road.
+            Your driver meets you at arrivals and takes you straight to your hotel, office or meeting in Nicosia.
+        </p>
+        <ul class="list-unstyled d-flex flex-wrap column-gap-4 row-gap-2 mb-4">
+            <li class="d-flex align-items-center"><i class="bi bi-clock-fill text-warning me-2" aria-hidden="true"></i>{{driveTime}}</li>
+            <li class="d-flex align-items-center"><i class="bi bi-moon-stars-fill text-warning me-2" aria-hidden="true"></i>Available 24/7</li>
+            <li class="d-flex align-items-center"><i class="bi bi-car-front-fill text-warning me-2" aria-hidden="true"></i>Mercedes fleet</li>
+        </ul>
+        <div class="d-flex flex-wrap gap-3">
+            <a href="#booking-calculator" class="btn btn-warning btn-lg fw-bold px-4">Get an instant quote</a>
+            <a href="%VITE_WHATSAPP_URL%" target="_blank" rel="noopener" class="btn btn-outline-light btn-lg px-4">
+                <i class="bi bi-whatsapp me-2" aria-hidden="true"></i>Book on WhatsApp
+            </a>
+        </div>
+    </div>
+</div>
+<!-- End Page subject section -->
+
+<!-- Prices section -->
+<div id="prices" class="container-fluid py-5 scroll-animate">
+    <div class="row justify-content-center">
+        <div class="col-12 col-md-10 col-lg-8">
+            <div class="card shadow-lg bg-body-tertiary text-center p-2 p-sm-4">
+                <div class="card-body">
+                    <h2 class="fw-bold mb-3">Nicosia Taxi <span class="text-warning">Prices</span></h2>
+                    <p class="fs-5 text-body-secondary mb-4">One price for the whole vehicle, whichever size your group needs.</p>
+                    <!-- ROUTE_PRICES: replaced at build time by this route's prices -->
+                    <a href="airport-transfers.html#prices" class="link-warning">Prices for all destinations</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- End Prices section -->
+
+<!-- Booking calculator, starting on this route: see src/main.js -->
+<div id="booking-calculator" data-location="{{mainLocationId}}" data-direction="from-airport"></div>
+
+<!-- The Journey section -->
+<div class="container-fluid py-5 scroll-animate">
+    <div class="container">
+        <div class="row">
+            <div class="col-12 col-lg-8">
+                <h2 class="fw-bold mb-3">The Journey to <span class="text-warning">Nicosia</span></h2>
+                <p class="fs-5 text-body-secondary">
+                    Nicosia, the capital of Cyprus, is inland, about {{driveTime}} from Larnaca Airport along the A2 motorway.
+                    Your driver meets you in the arrivals hall, helps with your luggage and takes you straight to
+                    your hotel, office or meeting.
+                </p>
+                <p class="fs-5 text-body-secondary">
+                    Travelling for work? You get a price agreed before you fly, a driver who follows your flight,
+                    and a quiet Mercedes to make calls from on the way in.
+                </p>
+                <p class="fs-5 text-body-secondary mb-0">
+                    Flying home? We collect you from your hotel or office and get you to the airport in good time,
+                    early mornings included. Book both ways together and you save {{roundTripDiscount}} on the combined fare.
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- End The Journey section -->
+
+<!-- Places section -->
+<div class="container-fluid py-5 scroll-animate">
+    <div class="container">
+        <h2 class="fw-bold mb-3">Places Around <span class="text-warning">Nicosia</span></h2>
+        <p class="fs-5 text-body-secondary mb-4">
+            Staying in Nicosia? We also drive you around the city during your stay. Message us on WhatsApp for a price.
+        </p>
+        <ul class="list-unstyled row g-4 mb-0">
+            <li class="col-12 col-md-6 col-lg-4 d-flex align-items-start gap-3">
+                <i class="bi bi-geo-alt-fill text-warning fs-4" aria-hidden="true"></i>
+                <div>
+                    <h3 class="h6 fw-bold mb-1">The Walled City</h3>
+                    <p class="small text-body-secondary mb-0">The old town inside the 16th-century Venetian walls, with its museums, churches and cafés.</p>
+                </div>
+            </li>
+            <li class="col-12 col-md-6 col-lg-4 d-flex align-items-start gap-3">
+                <i class="bi bi-geo-alt-fill text-warning fs-4" aria-hidden="true"></i>
+                <div>
+                    <h3 class="h6 fw-bold mb-1">The Last Divided Capital</h3>
+                    <p class="small text-body-secondary mb-0">Nicosia is split between south and north, and you can cross on foot at the checkpoints in the old town.</p>
+                </div>
+            </li>
+            <li class="col-12 col-md-6 col-lg-4 d-flex align-items-start gap-3">
+                <i class="bi bi-geo-alt-fill text-warning fs-4" aria-hidden="true"></i>
+                <div>
+                    <h3 class="h6 fw-bold mb-1">Ledra Street</h3>
+                    <p class="small text-body-secondary mb-0">The old town's main shopping street, leading to the Ledra Street crossing point.</p>
+                </div>
+            </li>
+        </ul>
+    </div>
+</div>
+<!-- End Places section -->
+
+<load src="partials/route-included.html" />
+
+<!-- FAQ section -->
+<div class="container-fluid py-5 scroll-animate">
+    <div class="container">
+        <h2 class="fw-bold mb-4">Nicosia Taxi <span class="text-warning">Questions</span></h2>
+        <div class="row g-4">
+            <div class="col-md-6">
+                <div class="card h-100 bg-body-tertiary">
+                    <div class="card-body">
+                        <h3 class="h5 card-title fw-bold">How long is the taxi from Larnaca Airport to Nicosia?</h3>
+                        <p class="card-text text-body-secondary">About {{driveTime}} from the airport to the door, along the A2 motorway.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="card h-100 bg-body-tertiary">
+                    <div class="card-body">
+                        <h3 class="h5 card-title fw-bold">How much is a taxi from Larnaca Airport to Nicosia?</h3>
+                        <p class="card-text text-body-secondary">From {{fromPrice}}, for the whole vehicle rather than per person. The price depends on the size of vehicle your group needs: see the prices above. Evening pick-ups ({{eveningHours}}) add {{eveningSurcharge}}.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="card h-100 bg-body-tertiary">
+                    <div class="card-body">
+                        <h3 class="h5 card-title fw-bold">Can you pick me up in Nicosia for an early flight?</h3>
+                        <p class="card-text text-body-secondary">Yes, we drive 24/7. Evening and early-morning pick-ups ({{eveningHours}}) add {{eveningSurcharge}} to the fare.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="card h-100 bg-body-tertiary">
+                    <div class="card-body">
+                        <h3 class="h5 card-title fw-bold">What if my flight is delayed?</h3>
+                        <p class="card-text text-body-secondary">Your driver will be there when you land. We follow your flight and adjust the pick-up time, with no extra charge for delays.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- End FAQ section -->
+
+<load src="partials/body-bottom.html" />
+</body>
+</html>

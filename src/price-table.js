@@ -38,8 +38,22 @@ function extrasNote(extras) {
     return note('bi-plus-lg', 'Extras', 'Optional', extras.map((e) => `${escapeHtml(e.label)} +${escapeHtml(e.price)}`).join(', '));
 }
 
-export function priceTableHtml() {
-    const { airport, airportCode, vehicles, rows, eveningHours, eveningSurcharge, roundTripDiscountPercent, extras } = priceListData();
+// A destination's name, linked to its route page when `linkRoutes` is on
+// (the full list) and it has one. No underline: a yellow arrow-in-circle
+// icon marks it as a link (see price-table.css); &nbsp; keeps the icon on
+// the name's last line.
+function destinationHtml(row, linkRoutes) {
+    if (!linkRoutes || !row.page) {
+        return escapeHtml(row.destination);
+    }
+    return `<a href="${escapeHtml(row.page)}" class="pav-route-link">` +
+        `${escapeHtml(row.destination)}&nbsp;<i class="bi bi-arrow-right-circle text-warning" aria-hidden="true"></i></a>`;
+}
+
+// `locationIds`: only these destinations (a route page); all by default.
+// `linkRoutes`: link destinations to their route pages.
+export function priceTableHtml({ locationIds = null, linkRoutes = false } = {}) {
+    const { airport, airportCode, vehicles, rows, eveningHours, eveningSurcharge, roundTripDiscountPercent, extras } = priceListData({ locationIds });
 
     // The make is hidden on phones ("E-Class"), where four columns barely fit
     const headerCells = vehicles.map((v) => `
@@ -49,7 +63,7 @@ export function priceTableHtml() {
     const routeHeader = `<span aria-hidden="true"><span class="d-none d-sm-inline">${escapeHtml(airport)}</span><span class="d-sm-none">${escapeHtml(airportCode)}</span> <i class="bi bi-arrow-left-right text-warning"></i></span><span class="visually-hidden">Between ${escapeHtml(airport)} (${escapeHtml(airportCode)}) and</span>`;
     const bodyRows = rows.map((row) => `
             <tr>
-                <th scope="row">${escapeHtml(row.destination)}</th>${row.prices.map((price) => `
+                <th scope="row">${destinationHtml(row, linkRoutes)}</th>${row.prices.map((price) => `
                 <td>${escapeHtml(price)}</td>`).join('')}
             </tr>`).join('');
     const notes = [

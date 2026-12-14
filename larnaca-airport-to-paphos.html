@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en" data-bs-theme="dark">
+<head>
+    <load src="partials/head-meta.html" />
+    <!-- Route page: the double-brace placeholders and the ROUTE_PRICES comment are filled in from src/config.js at build time,
+         see routePages() in vite.config.js. Title and description also feed the link-preview tags. -->
+    <title>Larnaca Airport to Paphos Taxi from {{fromPrice}} | Paul's Airport Taxi</title>
+    <meta name="description" content="Fixed-price taxi from Larnaca Airport (LCA) to Paphos from {{fromPrice}}, about {{driveTime}}. Transfers to Paphos Airport too. Mercedes vehicles, 24/7. Book on WhatsApp."/>
+</head>
+<body>
+<load src="partials/body-top.html" />
+
+<!-- Page subject section -->
+<div class="bg-dark d-flex align-items-center pav-page-header">
+    <div class="container py-5">
+        <h1 class="display-4 fw-bold mb-4">Larnaca Airport to <span class="text-warning">Paphos</span> Taxi</h1>
+        <p class="lead fs-4 text-body-secondary mb-4">
+            A fixed price from {{fromPrice}} per vehicle and about {{driveTime}} on the road.
+            Your driver meets you at arrivals and takes you across the island to your hotel or villa in Paphos.
+        </p>
+        <ul class="list-unstyled d-flex flex-wrap column-gap-4 row-gap-2 mb-4">
+            <li class="d-flex align-items-center"><i class="bi bi-clock-fill text-warning me-2" aria-hidden="true"></i>{{driveTime}}</li>
+            <li class="d-flex align-items-center"><i class="bi bi-airplane-fill text-warning me-2" aria-hidden="true"></i>Flight monitoring</li>
+            <li class="d-flex align-items-center"><i class="bi bi-car-front-fill text-warning me-2" aria-hidden="true"></i>Mercedes fleet</li>
+        </ul>
+        <div class="d-flex flex-wrap gap-3">
+            <a href="#booking-calculator" class="btn btn-warning btn-lg fw-bold px-4">Get an instant quote</a>
+            <a href="%VITE_WHATSAPP_URL%" target="_blank" rel="noopener" class="btn btn-outline-light btn-lg px-4">
+                <i class="bi bi-whatsapp me-2" aria-hidden="true"></i>Book on WhatsApp
+            </a>
+        </div>
+    </div>
+</div>
+<!-- End Page subject section -->
+
+<!-- Prices section -->
+<div id="prices" class="container-fluid py-5 scroll-animate">
+    <div class="row justify-content-center">
+        <div class="col-12 col-md-10 col-lg-8">
+            <div class="card shadow-lg bg-body-tertiary text-center p-2 p-sm-4">
+                <div class="card-body">
+                    <h2 class="fw-bold mb-3">Paphos Taxi <span class="text-warning">Prices</span></h2>
+                    <p class="fs-5 text-body-secondary mb-4">One price for the whole vehicle, whichever size your group needs.</p>
+                    <!-- ROUTE_PRICES: replaced at build time by this route's prices -->
+                    <a href="airport-transfers.html#prices" class="link-warning">Prices for all destinations</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- End Prices section -->
+
+<!-- Booking calculator, starting on this route: see src/main.js -->
+<div id="booking-calculator" data-location="{{mainLocationId}}" data-direction="from-airport"></div>
+
+<!-- The Journey section -->
+<div class="container-fluid py-5 scroll-animate">
+    <div class="container">
+        <div class="row">
+            <div class="col-12 col-lg-8">
+                <h2 class="fw-bold mb-3">The Journey to <span class="text-warning">Paphos</span></h2>
+                <p class="fs-5 text-body-secondary">
+                    Paphos is on the west coast, about {{driveTime}} from Larnaca Airport by motorway, past Limassol.
+                    It's the longest of our regular routes, so there's time to settle in: plenty of room for your luggage,
+                    climate control and a comfortable Mercedes all the way to your door.
+                </p>
+                <p class="fs-5 text-body-secondary">
+                    Flying in and out of different airports? We also drive between Larnaca Airport and Paphos Airport,
+                    at the fixed prices in the table above.
+                </p>
+                <p class="fs-5 text-body-secondary mb-0">
+                    Flying home from Larnaca? We collect you from your accommodation and get you to the airport in good time.
+                    Book both ways together and you save {{roundTripDiscount}} on the combined fare.
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- End The Journey section -->
+
+<!-- Places section -->
+<div class="container-fluid py-5 scroll-animate">
+    <div class="container">
+        <h2 class="fw-bold mb-3">Places Around <span class="text-warning">Paphos</span></h2>
+        <p class="fs-5 text-body-secondary mb-4">
+            Staying in Paphos? We also drive to the sights nearby. Message us on WhatsApp for a price.
+        </p>
+        <ul class="list-unstyled row g-4 mb-0">
+            <li class="col-12 col-md-6 col-lg-3 d-flex align-items-start gap-3">
+                <i class="bi bi-geo-alt-fill text-warning fs-4" aria-hidden="true"></i>
+                <div>
+                    <h3 class="h6 fw-bold mb-1">Tombs of the Kings</h3>
+                    <p class="small text-body-secondary mb-0">Underground tombs cut into the rock by the sea, part of a UNESCO World Heritage Site.</p>
+                </div>
+            </li>
+            <li class="col-12 col-md-6 col-lg-3 d-flex align-items-start gap-3">
+                <i class="bi bi-geo-alt-fill text-warning fs-4" aria-hidden="true"></i>
+                <div>
+                    <h3 class="h6 fw-bold mb-1">Paphos Old Town</h3>
+                    <p class="small text-body-secondary mb-0">The old town, with its market, shops and cafés.</p>
+                </div>
+            </li>
+            <li class="col-12 col-md-6 col-lg-3 d-flex align-items-start gap-3">
+                <i class="bi bi-geo-alt-fill text-warning fs-4" aria-hidden="true"></i>
+                <div>
+                    <h3 class="h6 fw-bold mb-1">Harbour &amp; Castle</h3>
+                    <p class="small text-body-secondary mb-0">The harbour and its waterfront, with the medieval castle at the end of the pier.</p>
+                </div>
+            </li>
+            <li class="col-12 col-md-6 col-lg-3 d-flex align-items-start gap-3">
+                <i class="bi bi-geo-alt-fill text-warning fs-4" aria-hidden="true"></i>
+                <div>
+                    <h3 class="h6 fw-bold mb-1">Edro III Shipwreck</h3>
+                    <p class="small text-body-secondary mb-0">A cargo ship that ran aground off the coast in 2011, near the sea caves.</p>
+                </div>
+            </li>
+            <li class="col-12 col-md-6 col-lg-3 d-flex align-items-start gap-3">
+                <i class="bi bi-geo-alt-fill text-warning fs-4" aria-hidden="true"></i>
+                <div>
+                    <h3 class="h6 fw-bold mb-1">Sea Caves</h3>
+                    <p class="small text-body-secondary mb-0">Sea caves and cliffs at Peyia, north of Paphos.</p>
+                </div>
+            </li>
+            <li class="col-12 col-md-6 col-lg-3 d-flex align-items-start gap-3">
+                <i class="bi bi-geo-alt-fill text-warning fs-4" aria-hidden="true"></i>
+                <div>
+                    <h3 class="h6 fw-bold mb-1">Aphrodite's Rock</h3>
+                    <p class="small text-body-secondary mb-0">Petra tou Romiou, where legend says Aphrodite was born, on the coast between Limassol and Paphos.</p>
+                </div>
+            </li>
+            <li class="col-12 col-md-6 col-lg-3 d-flex align-items-start gap-3">
+                <i class="bi bi-geo-alt-fill text-warning fs-4" aria-hidden="true"></i>
+                <div>
+                    <h3 class="h6 fw-bold mb-1">Baths of Aphrodite</h3>
+                    <p class="small text-body-secondary mb-0">A shaded grotto with a natural pool near Polis, on the edge of the Akamas peninsula.</p>
+                </div>
+            </li>
+        </ul>
+    </div>
+</div>
+<!-- End Places section -->
+
+<load src="partials/route-included.html" />
+
+<!-- FAQ section -->
+<div class="container-fluid py-5 scroll-animate">
+    <div class="container">
+        <h2 class="fw-bold mb-4">Paphos Taxi <span class="text-warning">Questions</span></h2>
+        <div class="row g-4">
+            <div class="col-md-6">
+                <div class="card h-100 bg-body-tertiary">
+                    <div class="card-body">
+                        <h3 class="h5 card-title fw-bold">How long is the taxi from Larnaca Airport to Paphos?</h3>
+                        <p class="card-text text-body-secondary">About {{driveTime}} by motorway, past Limassol.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="card h-100 bg-body-tertiary">
+                    <div class="card-body">
+                        <h3 class="h5 card-title fw-bold">How much is a taxi from Larnaca Airport to Paphos?</h3>
+                        <p class="card-text text-body-secondary">From {{fromPrice}} to Paphos, for the whole vehicle rather than per person. The price depends on the size of vehicle your group needs, and Paphos Airport has its own prices: see the table above. Evening pick-ups ({{eveningHours}}) add {{eveningSurcharge}}.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="card h-100 bg-body-tertiary">
+                    <div class="card-body">
+                        <h3 class="h5 card-title fw-bold">Can you drive between Larnaca Airport and Paphos Airport?</h3>
+                        <p class="card-text text-body-secondary">Yes, in either direction, at the fixed prices above. Choose "Paphos Airport" in the quote form.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="card h-100 bg-body-tertiary">
+                    <div class="card-body">
+                        <h3 class="h5 card-title fw-bold">What if my flight is delayed?</h3>
+                        <p class="card-text text-body-secondary">Your driver will be there when you land. We follow your flight and adjust the pick-up time, with no extra charge for delays.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- End FAQ section -->
+
+<load src="partials/body-bottom.html" />
+</body>
+</html>

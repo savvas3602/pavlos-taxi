@@ -366,7 +366,10 @@ function buildRoundTripMessage(state, outboundQuote, returnQuote, combined) {
     return lines.join('\n');
 }
 
-export function createBookingCalculator() {
+// `locationId` and `direction` start the form on a given route - a route
+// page starts on its own destination, with the airport as the pick-up.
+// An unknown location or direction falls back to the defaults.
+export function createBookingCalculator({ locationId = '', direction: initialDirection = DEFAULT_DIRECTION } = {}) {
     const wrapper = document.createElement('div');
     wrapper.innerHTML = `
     <div id="booking-calculator" class="container-fluid py-5 scroll-animate">
@@ -482,7 +485,12 @@ export function createBookingCalculator() {
     const resultEl = section.querySelector('#booking-result');
     const ctaEl = section.querySelector('#booking-cta');
 
-    let direction = DEFAULT_DIRECTION;
+    let direction = [DIRECTION_AIRPORT_PICKUP, DIRECTION_AIRPORT_DESTINATION].includes(initialDirection)
+        ? initialDirection
+        : DEFAULT_DIRECTION;
+    if (LOCATIONS.some((l) => l.id === locationId)) {
+        locationEl.value = locationId;
+    }
 
     // Relocates the fixed airport select and the real location select
     // between the pick-up/destination slots to match `direction`, and keeps

@@ -39,17 +39,34 @@ export const CURRENCY_SYMBOL = '€';
 export const AIRPORT_LABEL = 'Larnaca Airport';
 export const AIRPORT_CODE = 'LCA'; // IATA code, which travellers also search by
 
+// `tripMinutes`: Paul's usual drive time between Larnaca Airport and the
+// destination, as [shortest, longest]
 export const LOCATIONS = [
-    { id: 'lca-city', description: 'Larnaca City' },
-    { id: 'lca-tourist-area', description: 'Larnaca Tourist Area' },
-    { id: 'ayia-napa', description: 'Ayia Napa' },
-    { id: 'protaras', description: 'Protaras' },
-    { id: 'nicosia', description: 'Nicosia' },
-    { id: 'limassol-city', description: 'Limassol City' },
-    { id: 'limassol-tourist-area', description: 'Limassol Tourist Area' },
-    { id: 'city-of-dreams', description: 'City of Dreams (Limassol)' },
-    { id: 'paphos-city', description: 'Paphos City' },
-    { id: 'paphos-airport', description: 'Paphos Airport' },
+    { id: 'lca-city', description: 'Larnaca City', tripMinutes: [10, 25] },
+    { id: 'lca-tourist-area', description: 'Larnaca Tourist Area', tripMinutes: [10, 25] },
+    { id: 'ayia-napa', description: 'Ayia Napa', tripMinutes: [35, 40] },
+    { id: 'protaras', description: 'Protaras', tripMinutes: [40, 45] },
+    { id: 'nicosia', description: 'Nicosia', tripMinutes: [40, 45] },
+    { id: 'limassol-city', description: 'Limassol City', tripMinutes: [45, 60] },
+    { id: 'limassol-tourist-area', description: 'Limassol Tourist Area', tripMinutes: [45, 60] },
+    { id: 'city-of-dreams', description: 'City of Dreams (Limassol)', tripMinutes: [50, 60] },
+    { id: 'paphos-city', description: 'Paphos City', tripMinutes: [90, 105] },
+    { id: 'paphos-airport', description: 'Paphos Airport', tripMinutes: [90, 105] },
+];
+
+
+// Static HTML pages for popular routes, created for improved SEO.
+// The build fills in prices & drive times for `locationIds`
+// and adds each page to the sitemap, footer & price list.
+// The first of `locationIds` is the main one: the "from" price and the calculator use it.
+export const ROUTE_PAGES = [
+    { page: 'larnaca-airport-to-larnaca-city.html', destination: 'Larnaca City', locationIds: ['lca-city', 'lca-tourist-area'] },
+    { page: 'larnaca-airport-to-ayia-napa.html', destination: 'Ayia Napa', locationIds: ['ayia-napa'] },
+    { page: 'larnaca-airport-to-protaras.html', destination: 'Protaras', locationIds: ['protaras'] },
+    { page: 'larnaca-airport-to-nicosia.html', destination: 'Nicosia', locationIds: ['nicosia'] },
+    { page: 'larnaca-airport-to-limassol.html', destination: 'Limassol', locationIds: ['limassol-city', 'limassol-tourist-area'] },
+    { page: 'larnaca-airport-to-city-of-dreams.html', destination: 'City of Dreams', locationIds: ['city-of-dreams'] },
+    { page: 'larnaca-airport-to-paphos.html', destination: 'Paphos', locationIds: ['paphos-city', 'paphos-airport'] },
 ];
 
 // Vehicle capacity/pricing tiers used by the book-now quote calculator and

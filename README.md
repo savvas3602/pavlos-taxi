@@ -35,7 +35,15 @@ Preview the production build locally:
 npm run preview
 ```
 
-The build is multi-page (`index.html`, `services.html`, `fleet.html`, `airport-transfers.html`, `contact.html`) and is configured in [vite.config.js](vite.config.js) with `base: '/pavlos-taxi/'` for GitHub Pages hosting under that subpath.
+The build is multi-page (`index.html`, `services.html`, `fleet.html`, `airport-transfers.html`, `contact.html`, plus the route pages below) and is configured in [vite.config.js](vite.config.js) with `base: '/pavlos-taxi/'` for GitHub Pages hosting under that subpath. The page list there (`PAGES`) also produces `sitemap.xml` at build time.
+
+## Route pages
+
+Pages such as [larnaca-airport-to-ayia-napa.html](larnaca-airport-to-ayia-napa.html) target searches for one route ("larnaca airport to ayia napa taxi"). To add one:
+
+1. Add it to `ROUTE_PAGES` in [src/config.js](src/config.js), with the destinations whose prices it shows. That adds it to the build, the sitemap, the footer's "Popular routes" and the price list's links.
+2. Copy an existing route page and rewrite its text. Keep most of it specific to the destination (the journey, places nearby, questions): Google ignores pages that are near-copies of each other.
+3. Leave prices and drive times to the placeholders, which the build fills in from config: `{{fromPrice}}`, `{{driveTime}}`, `{{eveningHours}}`, `{{eveningSurcharge}}`, `{{roundTripDiscount}}`, `{{destination}}`, `{{mainLocationId}}` (the booking calculator's `data-location`), and the `<!-- ROUTE_PRICES -->` comment for the price list. `{{fromPrice}}` and the calculator use the first of the page's `locationIds`. An unknown placeholder, or a placeholder on a page that isn't a route page, fails the build.
 
 ## Google reviews
 

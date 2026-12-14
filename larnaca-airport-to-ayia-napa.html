@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en" data-bs-theme="dark">
+<head>
+    <load src="partials/head-meta.html" />
+    <!-- Route page: the double-brace placeholders and the ROUTE_PRICES comment are filled in from src/config.js at build time,
+         see routePages() in vite.config.js. Title and description also feed the link-preview tags. -->
+    <title>Larnaca Airport to Ayia Napa Taxi from {{fromPrice}} | Paul's Airport Taxi</title>
+    <meta name="description" content="Fixed-price taxi from Larnaca Airport (LCA) to Ayia Napa from {{fromPrice}}, about {{driveTime}}. Mercedes vehicles, meet &amp; greet and flight tracking. Book on WhatsApp."/>
+</head>
+<body>
+<load src="partials/body-top.html" />
+
+<!-- Page subject section -->
+<div class="bg-dark d-flex align-items-center pav-page-header">
+    <div class="container py-5">
+        <h1 class="display-4 fw-bold mb-4">Larnaca Airport to <span class="text-warning">Ayia Napa</span> Taxi</h1>
+        <p class="lead fs-4 text-body-secondary mb-4">
+            A fixed price from {{fromPrice}} per vehicle and about {{driveTime}} on the road.
+            Your driver meets you at arrivals and takes you straight to your hotel, villa or apartment in Ayia Napa.
+        </p>
+        <ul class="list-unstyled d-flex flex-wrap column-gap-4 row-gap-2 mb-4">
+            <li class="d-flex align-items-center"><i class="bi bi-clock-fill text-warning me-2" aria-hidden="true"></i>{{driveTime}}</li>
+            <li class="d-flex align-items-center"><i class="bi bi-airplane-fill text-warning me-2" aria-hidden="true"></i>Flight monitoring</li>
+            <li class="d-flex align-items-center"><i class="bi bi-car-front-fill text-warning me-2" aria-hidden="true"></i>Mercedes fleet</li>
+        </ul>
+        <div class="d-flex flex-wrap gap-3">
+            <a href="#booking-calculator" class="btn btn-warning btn-lg fw-bold px-4">Get an instant quote</a>
+            <a href="%VITE_WHATSAPP_URL%" target="_blank" rel="noopener" class="btn btn-outline-light btn-lg px-4">
+                <i class="bi bi-whatsapp me-2" aria-hidden="true"></i>Book on WhatsApp
+            </a>
+        </div>
+    </div>
+</div>
+<!-- End Page subject section -->
+
+<!-- Prices section -->
+<div id="prices" class="container-fluid py-5 scroll-animate">
+    <div class="row justify-content-center">
+        <div class="col-12 col-md-10 col-lg-8">
+            <div class="card shadow-lg bg-body-tertiary text-center p-2 p-sm-4">
+                <div class="card-body">
+                    <h2 class="fw-bold mb-3">Ayia Napa Taxi <span class="text-warning">Prices</span></h2>
+                    <p class="fs-5 text-body-secondary mb-4">One price for the whole vehicle, whichever size your group needs.</p>
+                    <!-- ROUTE_PRICES: replaced at build time by this route's prices -->
+                    <a href="airport-transfers.html#prices" class="link-warning">Prices for all destinations</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- End Prices section -->
+
+<!-- Booking calculator, starting on this route: see src/main.js -->
+<div id="booking-calculator" data-location="{{mainLocationId}}" data-direction="from-airport"></div>
+
+<!-- The Journey section -->
+<div class="container-fluid py-5 scroll-animate">
+    <div class="container">
+        <div class="row">
+            <div class="col-12 col-lg-8">
+                <h2 class="fw-bold mb-3">The Journey to <span class="text-warning">Ayia Napa</span></h2>
+                <p class="fs-5 text-body-secondary">
+                    Ayia Napa is on the south-east coast, about {{driveTime}} from Larnaca Airport along the A3 motorway.
+                    Your driver meets you in the arrivals hall, helps with your luggage and drives you to the door,
+                    whether you're staying in the town centre, by Nissi Beach or out towards Cape Greco.
+                </p>
+                <p class="fs-5 text-body-secondary mb-0">
+                    Flying home? We pick you up from your accommodation and get you to the airport in good time.
+                    Book both ways together and you save {{roundTripDiscount}} on the combined fare.
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- End The Journey section -->
+
+<!-- Places section -->
+<div class="container-fluid py-5 scroll-animate">
+    <div class="container">
+        <h2 class="fw-bold mb-3">Places Around <span class="text-warning">Ayia Napa</span></h2>
+        <p class="fs-5 text-body-secondary mb-4">
+            Staying in Ayia Napa? We also drive to the sights nearby. Message us on WhatsApp for a price.
+        </p>
+        <ul class="list-unstyled row g-4 mb-0">
+            <li class="col-12 col-md-6 col-lg-3 d-flex align-items-start gap-3">
+                <i class="bi bi-geo-alt-fill text-warning fs-4" aria-hidden="true"></i>
+                <div>
+                    <h3 class="h6 fw-bold mb-1">Cape Greco (Cavo Greco)</h3>
+                    <p class="small text-body-secondary mb-0">National forest park of sea cliffs and walking trails, between Ayia Napa and Protaras.</p>
+                </div>
+            </li>
+            <li class="col-12 col-md-6 col-lg-3 d-flex align-items-start gap-3">
+                <i class="bi bi-geo-alt-fill text-warning fs-4" aria-hidden="true"></i>
+                <div>
+                    <h3 class="h6 fw-bold mb-1">Sea Caves</h3>
+                    <p class="small text-body-secondary mb-0">Caves carved into the coastal cliffs on the way to Cape Greco.</p>
+                </div>
+            </li>
+            <li class="col-12 col-md-6 col-lg-3 d-flex align-items-start gap-3">
+                <i class="bi bi-geo-alt-fill text-warning fs-4" aria-hidden="true"></i>
+                <div>
+                    <h3 class="h6 fw-bold mb-1">Love Bridge</h3>
+                    <p class="small text-body-secondary mb-0">A natural rock arch over the sea, one of Ayia Napa's best-known photo spots.</p>
+                </div>
+            </li>
+            <li class="col-12 col-md-6 col-lg-3 d-flex align-items-start gap-3">
+                <i class="bi bi-geo-alt-fill text-warning fs-4" aria-hidden="true"></i>
+                <div>
+                    <h3 class="h6 fw-bold mb-1">Sculpture Park</h3>
+                    <p class="small text-body-secondary mb-0">An open-air park of sculptures by the sea, on the road to Cape Greco.</p>
+                </div>
+            </li>
+            <li class="col-12 col-md-6 col-lg-3 d-flex align-items-start gap-3">
+                <i class="bi bi-geo-alt-fill text-warning fs-4" aria-hidden="true"></i>
+                <div>
+                    <h3 class="h6 fw-bold mb-1">Nissi Beach</h3>
+                    <p class="small text-body-secondary mb-0">Ayia Napa's most popular sandy beach, west of the town centre.</p>
+                </div>
+            </li>
+            <li class="col-12 col-md-6 col-lg-3 d-flex align-items-start gap-3">
+                <i class="bi bi-geo-alt-fill text-warning fs-4" aria-hidden="true"></i>
+                <div>
+                    <h3 class="h6 fw-bold mb-1">Landa Beach</h3>
+                    <p class="small text-body-secondary mb-0">A sandy beach on the west side of Ayia Napa.</p>
+                </div>
+            </li>
+            <li class="col-12 col-md-6 col-lg-3 d-flex align-items-start gap-3">
+                <i class="bi bi-geo-alt-fill text-warning fs-4" aria-hidden="true"></i>
+                <div>
+                    <h3 class="h6 fw-bold mb-1">Ayia Napa Marina</h3>
+                    <p class="small text-body-secondary mb-0">The marina, with restaurants and cafés by the water.</p>
+                </div>
+            </li>
+            <li class="col-12 col-md-6 col-lg-3 d-flex align-items-start gap-3">
+                <i class="bi bi-geo-alt-fill text-warning fs-4" aria-hidden="true"></i>
+                <div>
+                    <h3 class="h6 fw-bold mb-1">Ayia Napa Harbour</h3>
+                    <p class="small text-body-secondary mb-0">The fishing harbour in the town centre, where the boat trips leave from.</p>
+                </div>
+            </li>
+        </ul>
+    </div>
+</div>
+<!-- End Places section -->
+
+<load src="partials/route-included.html" />
+
+<!-- FAQ section -->
+<div class="container-fluid py-5 scroll-animate">
+    <div class="container">
+        <h2 class="fw-bold mb-4">Ayia Napa Taxi <span class="text-warning">Questions</span></h2>
+        <div class="row g-4">
+            <div class="col-md-6">
+                <div class="card h-100 bg-body-tertiary">
+                    <div class="card-body">
+                        <h3 class="h5 card-title fw-bold">How long is the taxi from Larnaca Airport to Ayia Napa?</h3>
+                        <p class="card-text text-body-secondary">About {{driveTime}} from the airport to the door, along the A3 motorway.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="card h-100 bg-body-tertiary">
+                    <div class="card-body">
+                        <h3 class="h5 card-title fw-bold">How much is a taxi from Larnaca Airport to Ayia Napa?</h3>
+                        <p class="card-text text-body-secondary">From {{fromPrice}}, for the whole vehicle rather than per person. The price depends on the size of vehicle your group needs: see the prices above. Evening pick-ups ({{eveningHours}}) add {{eveningSurcharge}}.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="card h-100 bg-body-tertiary">
+                    <div class="card-body">
+                        <h3 class="h5 card-title fw-bold">What if my flight is delayed?</h3>
+                        <p class="card-text text-body-secondary">Your driver will be there when you land. We follow your flight and adjust the pick-up time, with no extra charge for delays.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="card h-100 bg-body-tertiary">
+                    <div class="card-body">
+                        <h3 class="h5 card-title fw-bold">Can I book the trip back to the airport too?</h3>
+                        <p class="card-text text-body-secondary">Yes. Tick "Book a round trip" in the quote form above and you save {{roundTripDiscount}} on the combined fare. The price is the same in both directions.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- End FAQ section -->
+
+<load src="partials/body-bottom.html" />
+</body>
+</html>

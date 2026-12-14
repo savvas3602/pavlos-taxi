@@ -2,9 +2,26 @@
 import path from 'node:path';
 import {defineConfig, normalizePath} from 'vite';
 import injectHTML from 'vite-plugin-html-inject';
-import {PHONE_DISPLAY, EMAIL, WHATSAPP_URL, TEL_HREF, MAILTO_HREF, GOOGLE_MAPS_URL, SITE_URL, OG_IMAGE} from './src/config.js';
+import {
+    PHONE_DISPLAY, EMAIL, WHATSAPP_URL, TEL_HREF, MAILTO_HREF, GOOGLE_MAPS_URL, SITE_URL, OG_IMAGE, ROUTE_PAGES
+} from './src/config.js';
 import {homepageStructuredData, structuredDataScriptTag} from './src/structured-data.js';
 import {priceTableHtml} from './src/price-table.js';
+import {routePageFor, routePlaceholders, routeLinksHtml} from './src/route-pages.js';
+
+// Every page of the site: the build inputs and the sitemap both come from
+// this list, so a new page can't be left out of either.
+const PAGES = [
+    'index.html',
+    'services.html',
+    'fleet.html',
+    'airport-transfers.html',
+    'contact.html',
+    ...ROUTE_PAGES.map((r) => r.page),
+];
+
+// "services.html"; "" for the homepage (its canonical address is the folder)
+const pageUrlPath = (filePath) => normalizePath(filePath).replace(/(^|\/)index\.html$/, '$1');
 
 // Adds tags worked out from each page to its <head>, at build time and in dev:
 // - the canonical link: the page's one official address for search engines
@@ -33,7 +50,7 @@ function pageMetaTags() {
                 throw new Error(`[page-meta-tags] ${ctx.filename} needs a <title> and a <meta name="description" content="...">`);
             }
             // "services.html"; "" for the homepage; "ru/" for a future ru/index.html
-            const pagePath = normalizePath(path.relative(root, ctx.filename)).replace(/(^|\/)index\.html$/, '$1');
+            const pagePath = pageUrlPath(path.relative(root, ctx.filename));
             const pageUrl = SITE_URL + pagePath;
             const ogTags = [
                 ['og:type', 'website'],
@@ -60,9 +77,8 @@ function pageMetaTags() {
     };
 }
 
-// Replaces the PRICE_TABLE comment in `page` with the price list built from
-// config.js, so the prices are in the page's HTML. Fails the build if the
-// comment is missing, rather than shipping the page without prices.
+// Replaces the PRICE_TABLE comment in `page` with the price list from config.js,
+// so the prices are in the page's HTML. Fails build if comment not found
 const PRICE_TABLE_MARKER = /<!-- PRICE_TABLE[^>]*-->/;
 function priceTable({page}) {
     return {
@@ -71,19 +87,105 @@ function priceTable({page}) {
             if (path.basename(ctx.filename) !== page) {
                 return html;
             }
+
             if (!PRICE_TABLE_MARKER.test(html)) {
-                throw new Error(`[price-table] ${ctx.filename} needs a <!-- PRICE_TABLE --> comment where the price list goes`);
+                throw new Error(
+                    `[price-table] ${ctx.filename} needs a <!-- PRICE_TABLE --> ` +
+                    'comment where the price list goes'
+                );
             }
-            return html.replace(PRICE_TABLE_MARKER, () => priceTableHtml());
+            return html.replace(PRICE_TABLE_MARKER, () => priceTableHtml({linkRoutes: true}));
+        },
+    };
+}
+
+
+// Plugin runs on all pages during build, after the injectHtml phase
+// 1. On every page, replaces the footer's <!-- ROUTE_LINKS --> with the route pages from config
+// 2. On every route page, replaces <!-- ROUTE_PRICES --> with the pricing table
+// 2.1 Also expands dynamic params in route pages such as {{destination}} & {{fromPrice}}
+// 3. On any other page, a {{placeholder}} fails the build (it would go live as text)
+const ROUTE_LINKS_MARKER = /<!-- ROUTE_LINKS[^>]*-->/;
+const ROUTE_PRICES_MARKER = /<!-- ROUTE_PRICES[^>]*-->/;
+const PLACEHOLDER = /{{(\w+)}}/g;
+function routePages() {
+    return {
+        name: 'route-pages',
+        transformIndexHtml(html, ctx) {
+            if (!ROUTE_LINKS_MARKER.test(html)) {
+                throw new Error(
+                    `[route-pages] ${ctx.filename} needs a <!-- ROUTE_LINKS --> ` +
+                    'comment (in the footer) where the route links go'
+                );
+            }
+
+            html = html.replace(ROUTE_LINKS_MARKER, () => routeLinksHtml());
+            const route = routePageFor(path.basename(ctx.filename));
+            if (!route) {
+                const placeholders = html.match(PLACEHOLDER); // every {{...}} on the page
+                if (placeholders) {
+                    throw new Error(
+                        `[route-pages] ${ctx.filename} isn't a route page, so it can't use ` +
+                        `${placeholders.join(', ')}; route pages are listed in ROUTE_PAGES in src/config.js`
+                    );
+                }
+                return html;
+            }
+
+            if (!ROUTE_PRICES_MARKER.test(html)) {
+                throw new Error(
+                    `[route-pages] ${ctx.filename} needs a <!-- ROUTE_PRICES --> ` +
+                    'comment where its prices go'
+                );
+            }
+
+            html = html.replace(ROUTE_PRICES_MARKER, () => priceTableHtml({locationIds: route.locationIds}));
+            const values = routePlaceholders(route);
+            return html.replace(PLACEHOLDER, (placeholder, name) => {
+                if (!(name in values)) {
+                    throw new Error(
+                        `[route-pages] ${ctx.filename}: unknown ${placeholder}; ` +
+                        `known: ${Object.keys(values).join(', ')}`
+                    );
+                }
+                return values[name];
+            });
+        },
+    };
+}
+
+// Create sitemap.xml for website, includes all PAGES listed above
+function sitemap() {
+    return {
+        name: 'sitemap',
+        apply: 'build',
+        generateBundle() {
+            const urls = PAGES.map((page) => `  <url><loc>${SITE_URL}${pageUrlPath(page)}</loc></url>`);
+            const xml = [
+                '<?xml version="1.0" encoding="UTF-8"?>',
+                '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
+                ...urls,
+                '</urlset>',
+            ];
+            this.emitFile({
+                type: 'asset',
+                fileName: 'sitemap.xml',
+                source: xml.join('\n') + '\n',
+            });
         },
     };
 }
 
 export default defineConfig({
     base: '/pavlos-taxi/',
-    plugins: [injectHTML(), pageMetaTags(), priceTable({page: 'airport-transfers.html'})],
+    plugins: [
+        // Order of plugins is important !
+        injectHTML(), routePages(), pageMetaTags(), priceTable({
+            page: 'airport-transfers.html'
+        }), sitemap()
+    ],
     define: {
-        // Config values that will substitute %VITE_*% placeholders
+        // Config values, will substitute %VITE_*% placeholders
         'import.meta.env.VITE_PHONE_DISPLAY': JSON.stringify(PHONE_DISPLAY),
         'import.meta.env.VITE_EMAIL': JSON.stringify(EMAIL),
         'import.meta.env.VITE_WHATSAPP_URL': JSON.stringify(WHATSAPP_URL),
@@ -95,13 +197,7 @@ export default defineConfig({
         outDir: 'dist',
         emptyOutDir: true,
         rollupOptions: {
-            input: {
-                main: 'index.html',
-                fleet: 'fleet.html',
-                contact: 'contact.html',
-                services: 'services.html',
-                airport_transfers: 'airport-transfers.html'
-            }
+            input: PAGES
         }
     }
 });
